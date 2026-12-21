@@ -19,32 +19,7 @@ TP4
         └── Client/ClientWs.java       → client qui appelle le web service
 ```
 
-## 1- Le serveur
-
-`JaxWSServer` publie le service à l'adresse `http://localhost:8142/`.
-Le WSDL se trouve à l'adresse `http://localhost:8142/?wsdl`.
-
-Le service `EBank` propose trois opérations :
-
-| Opération | Paramètre | Résultat |
-|---|---|---|
-| `ConvertEuroToDH` | `amount` (double) | le montant multiplié par 11.4 |
-| `getAccount` | `id` (int) | un `BankAccount` dont le solde est tiré au hasard |
-| `accountList` | aucun | une liste de 3 `BankAccount` |
-
-## 2- Le client
-
-Le plugin `jaxws-maven-plugin` lit le WSDL et génère les classes du package `proxy`.
-`ClientWs` utilise ces classes pour appeler les trois opérations :
-
-```java
-EBankService middleware = new EBank().getEBankServicePort();
-middleware.convertEuroToDH(6500);
-middleware.getAccount(1);
-middleware.accountList();
-```
-
-## 3- Test avec l'analyseur WSDL SOAP d'Oxygen
+## - Test avec l'analyseur WSDL SOAP d'Oxygen
 
 ### ConvertEuroToDH
 
