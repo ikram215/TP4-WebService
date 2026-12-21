@@ -1,6 +1,5 @@
 # TP4 - Web Service SOAP (JAX-WS)
 
-Ce TP contient un web service SOAP `EBank`, développé avec JAX-WS (`jaxws-rt` 4.0.2), et un client Java qui l'appelle.
 
 ## Structure du projet
 
